@@ -35,3 +35,7 @@ Sign in with a test student account, fill in the candidate details, and use **Sa
 - Answers, simulated evidence and UI code are available in the browser. This is not suitable for keeping exam scenarios secret from a technically capable student. The database does not guarantee the completeness or truth of client-supplied responses.
 - The application currently runs on the machine where `npm run dev` is started and listens only on localhost. Other students need their own copy and configuration, or the instructor must arrange deployment and access. An instructor should test the exact deployment, network, accounts, and Supabase policies before the exam.
 - Browser-local drafts and Supabase sessions remain on a shared computer until cleared or signed out. Use separate accounts and sign out between students. Back up the database according to your institution's requirements. Do not use real institutional or student confidential data as simulated evidence.
+
+## Instructor dashboard
+
+The instructor dashboard uses the database-managed admin list and the functions in `supabase/admin.sql`. Run that script in the Supabase SQL Editor after creating the administrator account and after `schema.sql`; the script grants access to the account named in it. Only administrators can load submitted attempts. The dashboard exports an Excel-compatible CSV containing questions, responses and applied actions. Keep account credentials and exports private.
