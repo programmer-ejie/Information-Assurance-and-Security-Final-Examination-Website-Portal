@@ -47,3 +47,5 @@ After `admin.sql`, run `supabase/interruption-penalty.sql` in the SQL Editor. Ea
 To enable admin deletion, run `supabase/delete-submission.sql` after `admin.sql` and `interruption-penalty.sql`. Confirmed deletion removes the submitted attempt, its interruption deductions, and any saved scores, while preserving the student account. Browser-local drafts are reset when the student next loads the app.
 
 Run `supabase/search-submissions.sql` after `admin.sql` to enable the admin candidate name search. Searches match any part of a name without case sensitivity; CSV export contains the currently matching results.
+
+Run `supabase/in-progress.sql` after the admin, interruption, and delete scripts. The In progress tab lists started, unsubmitted exams and refreshes every 15 seconds. The time is first recorded when the student accepts the start warning; it does not indicate whether the student is currently online.
