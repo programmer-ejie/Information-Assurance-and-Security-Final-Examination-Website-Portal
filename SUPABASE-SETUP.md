@@ -39,3 +39,11 @@ Sign in with a test student account, fill in the candidate details, and use **Sa
 ## Instructor dashboard
 
 The instructor dashboard uses the database-managed admin list and the functions in `supabase/admin.sql`. Run that script in the Supabase SQL Editor after creating the administrator account and after `schema.sql`; the script grants access to the account named in it. Only administrators can load submitted attempts. The dashboard exports an Excel-compatible CSV containing questions, responses and applied actions. Keep account credentials and exports private.
+
+## Fullscreen interruption deductions
+
+After `admin.sql`, run `supabase/interruption-penalty.sql` in the SQL Editor. Each recorded interruption deducts 3 points from the instructor-entered total, with a minimum final score of zero. Fullscreen and tab visibility are browser signals, which can be interrupted by operating-system prompts and cannot guarantee detection of every activity; instructors should review circumstances before relying on deductions. Browsers require the student to click to re-enter fullscreen.
+
+To enable admin deletion, run `supabase/delete-submission.sql` after `admin.sql` and `interruption-penalty.sql`. Confirmed deletion removes the submitted attempt, its interruption deductions, and any saved scores, while preserving the student account. Browser-local drafts are reset when the student next loads the app.
+
+Run `supabase/search-submissions.sql` after `admin.sql` to enable the admin candidate name search. Searches match any part of a name without case sensitivity; CSV export contains the currently matching results.
